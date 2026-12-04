@@ -4,14 +4,57 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Todo 列表 V4.0 (Context 主题与持久化)</title>
+  <title>Todo 列表 V4.0 RC (React Router)</title>
   <style>
     body {
       font-family: Arial, sans-serif;
       margin: 0;
-      padding: 40px 20px;
+      padding: 32px 20px;
       background-color: #eef2f6;
     }
+
+    .top-nav {
+      max-width: 480px;
+      margin: 0 auto 16px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      display: flex;
+      gap: 12px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+      transition: background-color 0.25s;
+    }
+
+    .top-nav-light {
+      background-color: #ffffff;
+    }
+
+    .top-nav-dark {
+      background-color: #1e293b;
+    }
+
+    .nav-link {
+      text-decoration: none;
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 500;
+      color: #475569;
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    .top-nav-dark .nav-link {
+      color: #cbd5e1;
+    }
+
+    .nav-link:hover {
+      background-color: rgba(59, 130, 246, 0.12);
+    }
+
+    .nav-link.active {
+      background-color: #2563eb;
+      color: #ffffff;
+    }
+
     .app-container {
       max-width: 480px;
       margin: 0 auto;
@@ -20,47 +63,97 @@
       box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
       transition: background-color 0.25s, color 0.25s;
     }
-    /* Light 浅色主题 */
+
     .app-container.theme-light {
       background-color: #ffffff;
       color: #1e293b;
     }
-    /* Dark 深色主题 */
+
     .app-container.theme-dark {
       background-color: #1e293b;
       color: #f8fafc;
       box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
     }
+
     .header-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       margin-bottom: 16px;
+      gap: 12px;
     }
+
     .header-bar h1 {
       margin: 0;
-      font-size: 24px;
+      font-size: 22px;
     }
+
+    .page-desc {
+      line-height: 1.6;
+      font-size: 14px;
+      margin: 12px 0 20px;
+      opacity: 0.9;
+    }
+
+    .page-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .primary-link-btn,
+    .secondary-link-btn {
+      display: inline-block;
+      padding: 8px 16px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .primary-link-btn {
+      background-color: #2563eb;
+      color: #ffffff;
+    }
+
+    .secondary-link-btn {
+      background-color: #64748b;
+      color: #ffffff;
+    }
+
+    .not-found-box {
+      text-align: center;
+    }
+
+    .not-found-box .page-actions {
+      justify-content: center;
+    }
+
     .theme-toggle-btn {
       padding: 6px 12px;
       font-size: 13px;
       border-radius: 6px;
       background-color: #475569;
       color: #ffffff;
+      white-space: nowrap;
     }
+
     .theme-light .theme-toggle-btn {
       background-color: #334155;
     }
+
     .theme-dark .theme-toggle-btn {
       background-color: #f59e0b;
       color: #0f172a;
       font-weight: bold;
     }
+
     .input-container {
       display: flex;
       gap: 10px;
       margin-bottom: 12px;
     }
+
     .todo-input {
       flex: 1;
       padding: 8px 12px;
@@ -68,16 +161,19 @@
       border-radius: 4px;
       outline: none;
     }
+
     .todo-input-light {
       background-color: #ffffff;
       color: #1e293b;
       border: 1px solid #cbd5e1;
     }
+
     .todo-input-dark {
       background-color: #0f172a;
       color: #f8fafc;
       border: 1px solid #475569;
     }
+
     button {
       padding: 8px 16px;
       font-size: 14px;
@@ -87,18 +183,22 @@
       border-radius: 4px;
       cursor: pointer;
     }
+
     button:hover {
       opacity: 0.9;
     }
+
     .status-msg {
       min-height: 20px;
       margin: 0 0 12px;
       font-size: 13px;
       color: #666;
     }
+
     .status-msg[data-type="error"] {
       color: #ef4444;
     }
+
     ul {
       list-style-type: none;
       padding: 8px;
@@ -107,6 +207,7 @@
       border-radius: 6px;
       margin: 0;
     }
+
     .todo-item {
       display: flex;
       align-items: center;
@@ -117,28 +218,35 @@
       margin-bottom: 8px;
       word-break: break-all;
     }
+
     .todo-item-light {
       background-color: #f8fafc;
       border: 1px solid #e2e8f0;
     }
+
     .todo-item-dark {
       background-color: #334155;
       border: 1px solid #475569;
     }
+
     .todo-item span {
       flex: 1;
       cursor: pointer;
     }
+
     .todo-item button {
       padding: 4px 10px;
       font-size: 12px;
     }
+
     .todo-item button.complete-btn {
       background-color: #10b981;
     }
+
     .todo-item button.edit-btn {
       background-color: #64748b;
     }
+
     .todo-item button.delete-btn {
       background-color: #ef4444;
     }
